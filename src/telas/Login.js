@@ -1,21 +1,48 @@
 import { useState } from 'react';
 import {
-/*Image,*/
+Image,
 KeyboardAvoidingView,
 Pressable,
 StyleSheet,
 Text,
 TextInput,
 View,
+ActivityIndicator,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import api, { mensagensDeErro } from '../api';
+import { useAuth } from '../Contextos/AuthContext';
+
+async function entrar() {
+  if (email.trim() === '' || senha === '') {
+    setErro('Preencha o e-mail e a senha.');
+    return;
+}
+  setErro('');
+  setCarregando(true);
+  try {
+    const resposta = await api.post('/auth/login', {
+      email: email.trim(),
+      senha,
+    });
+    const { token, usuario } = resposta.data;
+    await login(usuario, token);
+  } catch (e) {
+    setErro(mensagensDeErro(e).join('\n'));
+  } finally {
+    setCarregando(false);
+  }
+}
+
 
 export default function App() {
+    const { Login } = useAuth();
 
     const [email, setEmail] = useState('');
     const [senha, setSenha] = useState('');
     const [mostrarSenha, setMostrarSenha] = useState(false);
     const [erro, setErro] = useState('');
+    const [carregando, setCarregando] = useState(false);
 
     function entrar() {
         if (email.trim() === '' || senha.trim() === '') {
@@ -23,16 +50,17 @@ export default function App() {
             return;
         }
         setErro('');
+        setCarregando(true);
         console.log('Entrando com', email);
     }
 
     return (
         <SafeAreaView style={styles.tela}>
              <KeyboardAvoidingView behavior="padding" style={styles.conteudo}>
-         {/* <image
-          source={require('../../assets/logo.png')}
+          <image
+          source={require('../../assets/taskflow_logo.jpeg')}
           style={styles.logo}
-          />*/}
+          />
              <Text style={styles.logo}>TaskFlow</Text>
              <Text style={styles.subtitulo}>Entre para ver suas tarefas</Text>
              <Text style={styles.rotulo}>E-mail</Text>
@@ -70,15 +98,19 @@ export default function App() {
 
                    <Pressable
                     onPress={entrar}
+                    disabled={carregando}
                     accessibilityRole='button'
                     style={({ pressed }) => [
                         styles.botao,
                         pressed && styles.botaoPressionado,
                     ]}
                     > 
+                    {carregando ? (
+                      <ActivityIndicator color='#FFFFFF' />
+                    ) : (
                     <text style={styles.textoBotao}>Entrar</text>
+                    )}
                     </Pressable>
-    
            </KeyboardAvoidingView>
            </SafeAreaView>
     );
