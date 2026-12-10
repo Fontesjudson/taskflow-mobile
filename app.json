@@ -1,5 +1,6 @@
 {
   "expo": {
+    "scheme": "taskflow",
     "name": "taskflow-mobile",
     "slug": "taskflow-mobile",
     "version": "1.0.0",
@@ -21,7 +22,8 @@
       "favicon": "./assets/favicon.png"
     },
     "plugins": [
-      "expo-secure-store"
+      "expo-secure-store",
+      "expo-router"
     ]
   }
 }

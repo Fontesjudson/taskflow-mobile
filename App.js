@@ -1,8 +1,8 @@
-import { StatusBar } from 'expo-status-bar';
+/*import { StatusBar } from 'expo-status-bar';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { AuthProvider, useAuth } from './src/Contextos/AuthContext';
-import Login from './src/telas/Login';
+import Login from './src/app/login';
 import Tarefas from './src/telas/Tarefas';
 
 function Telas() {
@@ -25,11 +25,9 @@ export default function App() {
       <AuthProvider>
         <Telas/>
     <View style={styles.container}>
-      <Login>
       <Text style={styles.logo}>TaskFlow</Text>
       <Text style={styles.subtitulo}>Entre para ver suas tarefas</Text>
       <StatusBar style='dark' />
-      </Login>
 
       <View style={styles.card}></View>
       <Text style={styles.cardTitulo}>Dia 1 concluído</Text>
@@ -92,4 +90,4 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: '#F8FAFC',
 },
-});
+});*/

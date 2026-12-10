@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import {
-Image,
+/*Image,*/
 KeyboardAvoidingView,
 Pressable,
 StyleSheet,
@@ -57,10 +57,10 @@ export default function App() {
     return (
         <SafeAreaView style={styles.tela}>
              <KeyboardAvoidingView behavior="padding" style={styles.conteudo}>
-          <image
+          {/*<image
           source={require('../../assets/taskflow_logo.jpeg')}
           style={styles.logo}
-          />
+          />*/}
              <Text style={styles.logo}>TaskFlow</Text>
              <Text style={styles.subtitulo}>Entre para ver suas tarefas</Text>
              <Text style={styles.rotulo}>E-mail</Text>
@@ -88,7 +88,7 @@ export default function App() {
                     accessibilityRole='button'
                     styles={styles.botaoOlho}
                     >
-                        <text style={styles.textoBotaoOlho}>
+                        <text style={styles.textoOlho}>
                             {mostrarSenha ? 'Ocultar' : 'Mostrar'}
                         </text>
                     </Pressable>
