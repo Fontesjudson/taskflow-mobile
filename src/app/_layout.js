@@ -2,7 +2,7 @@ import { Link, Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
-import { AuthProvider, useAuth } from '../contextos/AuthContext';
+import { AuthProvider, useAuth } from '../Contextos/AuthContext';
 
 function Rotas() {
     const { logado, carregando } = useAuth();
